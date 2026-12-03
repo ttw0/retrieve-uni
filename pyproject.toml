@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrieve-uni"
+version = "0.1.0"
+description = "Retrieve-Uni: Jointly Optimizing Query Rewriting and Reranking for RAG."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "datasets>=2.20.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.3.0",
+    "transformers>=4.44.0",
+    "peft>=0.12.0",
+    "accelerate>=0.34.0",
+    "bitsandbytes>=0.43.0",
+    "sentence-transformers>=3.0.0",
+    "faiss-cpu>=1.8.0",
+    "numpy>=1.26.0",
+    "openai>=1.40.0",
+    "python-dotenv>=1.0.0",
+    "trl>=0.10.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["retrieve_uni*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

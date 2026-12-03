@@ -1,0 +1,4 @@
+问题：[QUESTION]
+可接受标准答案：[ACCEPTED ANSWERS]
+预测答案：[PREDICTION]
+是否与其中任一答案语义等价？

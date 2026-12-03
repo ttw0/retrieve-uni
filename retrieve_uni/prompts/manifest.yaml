@@ -1,0 +1,69 @@
+version: 1
+files:
+  rewriter_system_default.txt:
+    role: rewrite_policy
+    profile: default
+  rewriter_system_paper_appendix.txt:
+    role: rewrite_policy
+    profile: paper_appendix
+    source: "paper appendix A.3.1"
+  rewriter_user_paper.txt:
+    role: rewrite_policy_user_template
+    source: "paper appendix A.3.1"
+  rewriter_assistant_paper.txt:
+    role: rewrite_policy_assistant_template
+    source: "paper appendix A.3.1"
+  reader_system_zh_paper.txt:
+    role: fixed_reader
+    language: zh
+    source: "paper appendix A.3.2"
+  reader_user_zh_paper.txt:
+    role: fixed_reader_user_template
+    source: "paper appendix A.3.2"
+  evaluator_zh_paper.txt:
+    role: answer_equivalence_evaluator
+    language: zh
+    source: "paper appendix A.3.3"
+  evaluator_user_zh_paper.txt:
+    role: evaluator_user_template
+    source: "paper appendix A.3.3"
+  rewriter_system_english_corpus.txt:
+    role: rewrite_policy
+    profile: english_corpus
+  rewriter_system_english_translate.txt:
+    role: rewrite_policy
+    profile: english_corpus_translate
+  reader_system_zh.txt:
+    role: fixed_reader
+    language: zh
+  reader_system_en.txt:
+    role: fixed_reader
+    language: en
+  no_evidence_reader_system.txt:
+    role: no_evidence_reader
+  no_evidence_reader_system_zh.txt:
+    role: no_evidence_reader
+    language: zh
+  reranker_system.txt:
+    role: ranking_policy
+  qwen3_8b_reranker_prompts/system.txt:
+    role: qwen3_8b_live_ranking_policy
+    reload: mtime
+  evaluator_system.txt:
+    role: answer_equivalence_evaluator
+  evaluator_zh.txt:
+    role: answer_equivalence_evaluator
+    language: zh
+  evaluator_en.txt:
+    role: answer_equivalence_evaluator
+    language: en
+  rewrite_faithfulness_system.txt:
+    role: rewrite_faithfulness_judge
+  candidate_mining_faithful_system.txt:
+    role: candidate_mining
+  direct_answer_zh.txt:
+    role: direct_answer_baseline
+    language: zh
+  direct_answer_en.txt:
+    role: direct_answer_baseline
+    language: en

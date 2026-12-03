@@ -1,0 +1,47 @@
+name: retrieve-uni
+paper: Retrieve-Uni: Jointly Optimizing Query Rewriting and Reranking for RAG
+canonical_source: ../src
+stages:
+  rewrite:
+    - src/rewriter/generate_rewrites.py
+    - src/rewriter/candidate_mining.py
+    - src/training/sft_lora.py
+    - src/training/kto_lora.py
+  retrieve:
+    - src/retriever/faiss_index.py
+    - src/training/rag_rollout.py
+    - retrieve_uni/retrieval.py
+  rerank:
+    - src/reranker/cross_encoder.py
+    - src/training/reranker_ce.py
+    - src/reranker/pairwise_dataset.py
+  answer:
+    - src/evaluation/answer_reader.py
+    - src/evaluation/local_answer_reader.py
+  reward:
+    - src/rewards/compose.py
+    - src/rewards/metrics.py
+  evaluation:
+    - src/evaluation/promotion_gate.py
+    - src/evaluation/paired_bootstrap.py
+    - src/evaluation/paper_artifacts.py
+  orchestration:
+    - src/training/joint_train.py
+    - scripts/run_multistage_training.sh
+  paper_aligned_grpo:
+    - retrieve_uni/joint_grpo.py
+    - retrieve_uni/listwise.py
+    - retrieve_uni/environment.py
+    - retrieve_uni/policies.py
+    - retrieve_uni/torch_adapters.py
+    - retrieve_uni/reward.py
+    - retrieve_uni/evaluation.py
+    - retrieve_uni/pairwise.py
+    - retrieve_uni/retrieval.py
+  datasets:
+    - retrieve_uni/datasets/base.py
+    - retrieve_uni/datasets/webqa.py
+    - retrieve_uni/datasets/freshqa_zh.py
+    - retrieve_uni/datasets/natural_questions.py
+    - retrieve_uni/datasets/triviaqa.py
+    - retrieve_uni/datasets/hotpotqa.py

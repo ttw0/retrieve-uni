@@ -1,0 +1,27 @@
+run:
+  name: retrieve_uni_toy
+  seed: 20260825
+  output_dir: retrieve_uni_runs/toy
+
+grpo:
+  group_size: 4
+  clip_epsilon: 0.2
+  kl_beta_rewriter: 0.03
+  kl_beta_reranker: 0.03
+  advantage_epsilon: 1.0e-8
+
+retrieval:
+  candidate_top_k: 4
+  evidence_top_k: 2
+
+reward:
+  accuracy_weight: 0.6
+  information_gain_weight: 0.4
+  penalty_weight: 1.0
+
+prompts:
+  rewriter_profile: default
+  reader_language: zh
+  directory: retrieve_uni/prompts
+
+backend: toy

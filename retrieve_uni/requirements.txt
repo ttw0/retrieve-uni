@@ -1,0 +1,10 @@
+# CPU smoke only needs Python 3.10+.
+pyyaml>=6.0
+datasets>=2.20.0
+
+# GPU execution:
+torch>=2.3.0
+transformers>=4.44.0
+peft>=0.12.0
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0

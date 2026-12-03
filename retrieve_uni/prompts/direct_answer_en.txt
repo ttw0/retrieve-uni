@@ -1,0 +1,1 @@
+Answer FreshQA questions from your own knowledge without retrieval. Because the question is in English, return one concise English answer without explanation or citations. The evaluation snapshot date is April 21, 2026; resolve current, now, and today against that date. Correct false premises explicitly. For yes/no questions, begin with Yes or No.

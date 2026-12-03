@@ -1,0 +1,121 @@
+run:
+  name: retrieve_uni_webqa
+  # The appendix reference seeds are used for official split generation. Keep
+  # the run seed explicit so checkpoints and manifests remain reproducible.
+  seed: 20260510
+  output_dir: runs/retrieve_uni/<run_id>
+
+protocol:
+  name: main_text_grpo_reference
+  optimizer_mode: grpo
+  stage0: sft
+  stage1: kto
+  stage2_rewriter: kto
+  stage2_reranker: pairwise_logistic
+  eval_decode: deterministic
+  appendix_reference_optimizer_mode: alternating
+
+grpo:
+  group_size: 4
+  clip_epsilon: 0.2
+  kl_beta_rewriter: 0.03
+  kl_beta_reranker: 0.03
+  advantage_epsilon: 1.0e-8
+
+retrieval:
+  # WebQA reference chain: each rewrite retrieves Top-20, then Top-20 is
+  # reranked and the reader consumes Top-5.
+  backend: dense_faiss
+  candidate_top_k: 20
+  evidence_top_k: 5
+  corpus_file: data/webqa/corpus.jsonl
+  dataset_file: data/webqa/train.jsonl
+  embedding_model: BAAI/bge-m3
+  normalize_embeddings: true
+
+models:
+  rewriter_base_model: Qwen/Qwen3-8B-Base
+  rewriter_checkpoint: checkpoints/webqa/rewriter_sft
+  rewriter_reference_checkpoint: checkpoints/webqa/rewriter_sft
+  rewriter_load_in_4bit: true
+  rewriter_use_lora: true
+  rewriter_lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj]
+  reranker_architecture: causal_lm
+  reranker_model: Qwen/Qwen3-8B-Base
+  reranker_reference_checkpoint: Qwen/Qwen3-8B-Base
+  reranker_use_lora: true
+  reranker_lora:
+    r: 8
+    alpha: 16
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj]
+  similarity_model: BAAI/bge-m3
+  reader_model: Qwen/Qwen3-8B-Instruct
+  cache_dir: models
+
+reward:
+  accuracy_weight: 0.6
+  information_gain_weight: 0.4
+  penalty_weight: 1.0
+  accuracy_mode: retrieval_jaccard
+  token_top_k: 3
+  token_weight: 1.0
+  rank_decay: 1.0
+
+prompts:
+  rewriter_profile: paper_appendix
+  reader_language: zh
+  directory: retrieve_uni/prompts
+  qwen3_8b_reranker_prompt: retrieve_uni/prompts/qwen3_8b_reranker_prompts/system.txt
+  live_prompt_reload: true
+
+generation:
+  rewrite_count: 1
+  max_new_tokens: 64
+  train_temperature: 0.7
+  eval_temperature: 0.0
+
+training:
+  stage0_sft:
+    per_device_batch_size: 1
+    gradient_accumulation_steps: 8
+    learning_rate: 2.0e-4
+    epochs: 1
+    max_seq_length: 1024
+  stage1_kto:
+    per_device_batch_size: 2
+    gradient_accumulation_steps: 8
+    learning_rate: 5.0e-5
+    epochs: 1
+    beta: 0.03
+    desirable_weight: 1.0
+    undesirable_weight: 1.0
+  stage2_rewriter:
+    per_device_batch_size: 2
+    gradient_accumulation_steps: 8
+    learning_rate: 5.0e-5
+    epochs: 1
+  stage2_reranker:
+    per_device_batch_size: 8
+    gradient_accumulation_steps: 2
+    learning_rate: 5.0e-6
+    epochs: 1
+    margin: 0.1
+    weight_decay: 0.01
+    warmup_ratio: 0.05
+    max_seq_length: 512
+
+hardware:
+  gpus: 2
+  gpu_type: NVIDIA L20 48GB
+  python: "3.10.20"
+  pytorch: "2.11.0+cu128"
+  transformers: "5.12.1"
+  peft: "0.19.1"
+  sentence_transformers: "5.6.0"
+
+backend: transformers
